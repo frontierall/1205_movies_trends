@@ -342,6 +342,147 @@
           "value": "+110%"
         }
       ]
+    },
+    "자연다큐": {
+      "top": [
+        {
+          "keyword": "ebs 다큐",
+          "value": "100",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "넷플릭스 다큐",
+          "value": "82",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 프라임",
+          "value": "77",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "나이스 다큐",
+          "value": "68",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 영화",
+          "value": "62",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "ebs 다큐 프라임",
+          "value": "52",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "kbs 다큐",
+          "value": "50",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "버닝 썬 다큐",
+          "value": "27",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "골라 듄 다큐",
+          "value": "23",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "페이크 다큐",
+          "value": "20",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 인사이트",
+          "value": "16",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 플러스",
+          "value": "12",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 라이즈",
+          "value": "11",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 3 일 다시 보기",
+          "value": "9",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "하야시 다큐",
+          "value": "4",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "bbc 버닝 썬 다큐",
+          "value": "3",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "야생 동물 종합 관리 시스템",
+          "value": "100",
+          "seed": "야생 동물"
+        },
+        {
+          "keyword": "야생 동물 구조 센터",
+          "value": "61",
+          "seed": "야생 동물"
+        },
+        {
+          "keyword": "야생 동물 들의 고통",
+          "value": "35",
+          "seed": "야생 동물"
+        },
+        {
+          "keyword": "야생 동물 보호 구역",
+          "value": "29",
+          "seed": "야생 동물"
+        },
+        {
+          "keyword": "야생 동물 스포츠 의 날",
+          "value": "11",
+          "seed": "야생 동물"
+        }
+      ],
+      "rising": [
+        {
+          "keyword": "버닝 썬 다큐",
+          "value": "급등",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "하야시 다큐",
+          "value": "급등",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "bbc 버닝 썬 다큐",
+          "value": "급등",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "다큐 3 일 다시 보기",
+          "value": "+400%",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "넷플릭스 다큐",
+          "value": "+60%",
+          "seed": "다큐"
+        },
+        {
+          "keyword": "야생 동물 스포츠 의 날",
+          "value": "+130%",
+          "seed": "야생 동물"
+        }
+      ]
     }
   },
   "daily_trending": [

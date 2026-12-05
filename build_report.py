@@ -15,7 +15,7 @@ BASE = Path(__file__).parent
 CSV_PATH = BASE / "keywords.csv"
 HTML_PATH = BASE / "keywords.html"
 COLS = ["날짜", "분야", "구분", "순위", "키워드", "수치", "메모"]
-FIELDS = ["영화", "드라마", "예능"]
+FIELDS = ["영화", "드라마", "예능", "자연다큐"]
 KINDS = ["급상승", "상승", "인기", "영상 아이디어"]
 
 
@@ -31,7 +31,8 @@ def rows_for(date):
     for field, lists in raw["fields"].items():
         for kind, key in (("상승", "rising"), ("인기", "top")):
             for i, k in enumerate(lists[key], 1):
-                rows.append([date, field, kind, i, k["keyword"], k["value"], ""])
+                seed = k.get("seed", field)
+                rows.append([date, field, kind, i, k["keyword"], k["value"], "" if seed == field else f"시드: {seed}"])
     for field, items in ideas.get("ideas", {}).items():
         for i, it in enumerate(items, 1):
             rows.append([date, field, "영상 아이디어", i, it["title"], "", it["material"]])
@@ -57,7 +58,7 @@ def chips(rows, kind):
     if not items:
         return ""
     cls = {"급상승": "hot", "상승": "up", "인기": "top"}[kind]
-    li = "".join(f'<li class="{cls}">{html.escape(r[4])}<span>{html.escape(str(r[5]))}</span></li>' for r in items)
+    li = "".join(f'<li class="{cls}" title="{html.escape(r[6])}">{html.escape(r[4])}<span>{html.escape(str(r[5]))}</span></li>' for r in items)
     return f'<h4>{kind}</h4><ul class="chips">{li}</ul>'
 
 
@@ -83,7 +84,7 @@ def render(all_rows):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>영화·드라마·예능 트렌드 키워드</title>
+<title>영화·드라마·예능·자연다큐 트렌드 키워드</title>
 <style>
 body{{font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d2330}}
 header{{padding:28px 32px 8px}} h1{{margin:0;font-size:24px}} header p{{color:#5b6475;margin:6px 0 0;font-size:14px}}
@@ -100,8 +101,8 @@ h3{{margin:0 0 8px;font-size:18px}} h4{{margin:14px 0 6px;font-size:13px;color:#
 .ideas p{{margin:4px 0 0;font-size:13px;color:#5b6475}}
 footer{{padding:16px 32px 32px;font-size:13px;color:#5b6475}} a{{color:#1d4ed8}}
 </style></head><body>
-<header><h1>영화·드라마·예능 트렌드 키워드</h1>
-<p>이 페이지의 키워드는 <a href="https://trends.google.com/trends/?geo=KR">Google 트렌드</a> 정보를 사용했습니다 (한국, 최근 7일 관련 검색어 · 일간 급상승 검색어). 수치는 구글 트렌드의 상대 점수이며, '+%'는 이전 기간 대비 상승률입니다.</p></header>
+<header><h1>영화·드라마·예능·자연다큐 트렌드 키워드</h1>
+<p>이 페이지의 키워드는 <a href="https://trends.google.com/trends/?geo=KR">Google 트렌드</a> 정보를 사용했습니다 (한국, 최근 7일 관련 검색어 · 일간 급상승 검색어). 수치는 구글 트렌드의 상대 점수이며, '+%'는 이전 기간 대비 상승률, '급등'은 5,000% 이상 상승입니다. 자연다큐는 '다큐'·'야생 동물' 두 검색어로 모았습니다(키워드에 마우스를 올리면 시드 표시, 점수는 시드별 기준).</p></header>
 {"".join(sections)}
 <footer>출처: <a href="https://trends.google.com/trends/?geo=KR">Google 트렌드</a> (Google Trends). 키워드는 Google 트렌드 정보를 사용했으며, 영상 주제 아이디어는 이 데이터를 참고해 따로 작성한 것입니다.</footer>
 </body></html>"""

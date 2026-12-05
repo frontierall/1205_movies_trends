@@ -1,8 +1,10 @@
-"""구글 트렌드에서 한국 영화·드라마·예능 관련 검색어를 모아 data/YYYY-MM-DD.json 으로 저장한다.
+"""구글 트렌드에서 한국 영화·드라마·예능·자연다큐 관련 검색어를 모아 data/YYYY-MM-DD.json 으로 저장한다.
 
 - 분야별 '관련 검색어'(최근 7일, 한국): 인기(top) / 상승(rising)
+  한 분야에 시드 검색어가 여럿이면 각각 받아 합친다(항목마다 seed 기록, 수치는 시드별 상대 점수).
 - 한국 일간 급상승 검색어 RSS (분야 판단용 참고 자료)
-사용: python collect_trends.py
+사용: python collect_trends.py            # 모든 분야
+      python collect_trends.py 자연다큐    # 지정한 분야만 다시 받아 오늘 파일에 합침
 """
 import json
 import time
@@ -12,7 +14,14 @@ from pathlib import Path
 
 import requests
 
-FIELDS = ["영화", "드라마", "예능"]
+# 분야 → 구글 트렌드에 넣을 시드 검색어.
+# '자연 다큐'·'동물 다큐'는 검색량이 적어 결과가 비어 있어서(2026-12-05 확인) '다큐'와 '야생 동물'을 쓴다.
+FIELDS = {
+    "영화": ["영화"],
+    "드라마": ["드라마"],
+    "예능": ["예능"],
+    "자연다큐": ["다큐", "야생 동물"],
+}
 GEO, TZ, TIME = "KR", "-540", "now 7-d"
 BASE = Path(__file__).parent
 OUT = BASE / "data"
@@ -40,7 +49,8 @@ def related(s, keyword):
               timeout=20)
     r.raise_for_status()
     lists = json.loads(r.text[r.text.index("{"):])["default"]["rankedList"]
-    pick = lambda i: [{"keyword": k["query"], "value": k["formattedValue"]} for k in lists[i]["rankedKeyword"]] if len(lists) > i else []
+    pick = lambda i: [{"keyword": k["query"], "value": k["formattedValue"], "seed": keyword}
+                      for k in lists[i]["rankedKeyword"]] if len(lists) > i else []
     return {"top": pick(0), "rising": pick(1)}
 
 
@@ -58,15 +68,32 @@ def daily_trending():
     return items
 
 
-def main():
-    today = dt.date.today().isoformat()
-    s = session()
-    result = {"date": today, "fields": {}, "daily_trending": daily_trending()}
-    for f in FIELDS:
-        result["fields"][f] = related(s, f)
+def collect_field(s, field):
+    merged = {"top": [], "rising": []}
+    for seed in FIELDS[field]:
+        r = related(s, seed)
+        for kind in merged:
+            merged[kind] += r[kind]
         time.sleep(2)
+    return merged
+
+
+def main():
+    import sys
+    today = dt.date.today().isoformat()
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{today}.json"
+    only = sys.argv[1:]
+    unknown = [f for f in only if f not in FIELDS]
+    if unknown:
+        sys.exit(f"모르는 분야: {unknown} (가능: {list(FIELDS)})")
+    if only and path.exists():
+        result = json.loads(path.read_text(encoding="utf-8"))  # 이미 받은 분야는 그대로 둔다
+    else:
+        result = {"date": today, "fields": {}, "daily_trending": daily_trending()}
+    s = session()
+    for f in only or FIELDS:
+        result["fields"][f] = collect_field(s, f)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"saved {path}")
 
