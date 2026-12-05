@@ -1,0 +1,18 @@
+# 영화·드라마·예능 트렌드 키워드
+
+구글 트렌드(한국)에서 영화·드라마·예능 관련 검색어를 모아 날짜별로 쌓고, 분야마다 유튜브 영상 주제 아이디어 3개를 붙인다.
+
+- 결과 보기: [keywords.html](./keywords.html) · 데이터: [keywords.csv](./keywords.csv)
+- 수집 범위: 분야별 관련 검색어(최근 7일, 인기·상승) + 일간 급상승 검색어 중 연예 관련 항목
+- API 키 필요 없음 (구글 트렌드 웹 내부 주소와 공개 RSS 사용, 비공식이라 바뀔 수 있음)
+
+## 쌓는 방법
+
+```bash
+pip install requests
+python collect_trends.py          # data/YYYY-MM-DD.json 저장
+# data/YYYY-MM-DD_ideas.json 작성 (분야별 아이디어 3개, 급상승 검색어 분야 지정)
+python build_report.py            # keywords.csv에 그 날짜 행을 넣고 keywords.html 다시 생성
+```
+
+같은 날짜를 다시 실행하면 그 날짜의 행만 교체된다.
