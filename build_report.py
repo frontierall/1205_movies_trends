@@ -8,6 +8,7 @@ import html
 import json
 import sys
 import datetime as dt
+KST = dt.timezone(dt.timedelta(hours=9))  # 서버 시간대와 상관없이 한국 날짜로 저장
 from collections import defaultdict
 from pathlib import Path
 
@@ -109,7 +110,7 @@ footer{{padding:16px 32px 32px;font-size:13px;color:#5b6475}} a{{color:#1d4ed8}}
 
 
 def main():
-    date = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+    date = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(KST).date().isoformat()
     rows = [r for r in load_csv() if r[0] != date] + rows_for(date)
     rows.sort(key=lambda r: (r[0], FIELDS.index(r[1]) if r[1] in FIELDS else 9, KINDS.index(r[2]), int(r[3] or 0)))
     write_csv(rows)

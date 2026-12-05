@@ -9,6 +9,7 @@
 import json
 import time
 import datetime as dt
+KST = dt.timezone(dt.timedelta(hours=9))  # 서버 시간대와 상관없이 한국 날짜로 저장
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -80,7 +81,7 @@ def collect_field(s, field):
 
 def main():
     import sys
-    today = dt.date.today().isoformat()
+    today = dt.datetime.now(KST).date().isoformat()
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{today}.json"
     only = sys.argv[1:]

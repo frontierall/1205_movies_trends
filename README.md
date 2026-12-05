@@ -19,4 +19,6 @@ python collect_trends.py 자연다큐  # 특정 분야만 다시 받아 오늘 �
 python build_report.py            # keywords.csv에 그 날짜 행을 넣고 keywords.html 다시 생성
 ```
 
-같은 날짜를 다시 실행하면 그 날짜의 행만 교체된다.
+같은 날짜를 다시 실행하면 그 날짜의 행만 교체된다. 날짜는 한국 시간 기준.
+
+매일 07:30(한국 시간) Claude Code 클라우드 예약 작업이 [daily-trends 스킬](./.claude/skills/daily-trends/SKILL.md)로 수집·아이디어 작성·푸시를 한다. 규칙은 [CLAUDE.md](./CLAUDE.md).
