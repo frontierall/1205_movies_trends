@@ -98,10 +98,12 @@ h3{{margin:0 0 8px;font-size:18px}} h4{{margin:14px 0 6px;font-size:13px;color:#
 .chips li.hot{{background:#fde8e8}} .chips li.hot span{{color:#b91c1c;font-weight:600}}
 .ideas{{margin:0;padding-left:20px}} .ideas li{{margin-bottom:10px}}
 .ideas p{{margin:4px 0 0;font-size:13px;color:#5b6475}}
+footer{{padding:16px 32px 32px;font-size:13px;color:#5b6475}} a{{color:#1d4ed8}}
 </style></head><body>
 <header><h1>영화·드라마·예능 트렌드 키워드</h1>
-<p>출처: Google 트렌드 (한국, 최근 7일 관련 검색어 · 일간 급상승 검색어). 수치는 구글 트렌드의 상대 점수이며, '+%'는 이전 기간 대비 상승률입니다.</p></header>
+<p>이 페이지의 키워드는 <a href="https://trends.google.com/trends/?geo=KR">Google 트렌드</a> 정보를 사용했습니다 (한국, 최근 7일 관련 검색어 · 일간 급상승 검색어). 수치는 구글 트렌드의 상대 점수이며, '+%'는 이전 기간 대비 상승률입니다.</p></header>
 {"".join(sections)}
+<footer>출처: <a href="https://trends.google.com/trends/?geo=KR">Google 트렌드</a> (Google Trends). 키워드는 Google 트렌드 정보를 사용했으며, 영상 주제 아이디어는 이 데이터를 참고해 따로 작성한 것입니다.</footer>
 </body></html>"""
 
 
